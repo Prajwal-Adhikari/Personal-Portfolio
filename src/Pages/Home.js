@@ -1,5 +1,6 @@
 
 import AnimatedHeading from "../Components/AnimatedHeading";
+import MatrixBackground from "../Components/MatrixBackground";
 
 import {
   SiApachekafka,
@@ -14,10 +15,6 @@ import { FaAws } from "react-icons/fa6";
 
 import "../styles/Home.css";
 
-// =========================================
-// ICONS
-// =========================================
-
 const Icon = ({ d }) => (
   <svg className="pf-icon" viewBox="0 0 24 24" aria-hidden="true">
     <path d={d} />
@@ -25,10 +22,6 @@ const Icon = ({ d }) => (
 );
 
 const ARROW = "M7 17L17 7 M9 7h8v8";
-
-// =========================================
-// PROFESSIONAL EXPERIENCE
-// =========================================
 
 const work = [
   {
@@ -65,10 +58,6 @@ const work = [
   },
 ];
 
-// =========================================
-// PERSONAL PROJECTS
-// =========================================
-
 const projects = [
   {
     title: "Fyralis",
@@ -80,10 +69,6 @@ const projects = [
   },
 ];
 
-// =========================================
-// TECHNOLOGY ICONS
-// =========================================
-
 const TECH_ICONS = {
   Rust: SiRust,
   Python: SiPython,
@@ -93,10 +78,6 @@ const TECH_ICONS = {
   AWS: FaAws,
   Solana: SiSolana,
 };
-
-// =========================================
-// TECHNOLOGY TAGS
-// =========================================
 
 const Tags = ({ items }) => (
   <ul className="pf-tags">
@@ -113,25 +94,14 @@ const Tags = ({ items }) => (
   </ul>
 );
 
-// =========================================
-// PROJECT / EXPERIENCE ROW
-// =========================================
-
 const Row = ({ item }) => (
   <article className="pf-row">
-    <div
-      className="pf-visual project-study__cover is-visible"
-      aria-hidden="true"
-    >
+    <div className="pf-visual project-study__cover is-visible" aria-hidden="true">
       <div className={`project-visual project-visual--${item.kind}`}>
         <div className="visual-rail" />
 
         {item.steps.map((step, i) => (
-          <span
-            className="visual-node"
-            key={step}
-            style={{ "--i": i }}
-          >
+          <span className="visual-node" key={step} style={{ "--i": i }}>
             <i />
             {step}
           </span>
@@ -141,9 +111,7 @@ const Row = ({ item }) => (
 
     <div className="pf-row-content">
       <h3>{item.title}</h3>
-
       <Tags items={item.stack} />
-
       <p>{item.copy}</p>
 
       {item.href && (
@@ -161,19 +129,14 @@ const Row = ({ item }) => (
   </article>
 );
 
-// =========================================
-// HOME PAGE
-// =========================================
-
 function Home() {
   return (
     <main id="main" className="pf">
+      <MatrixBackground />
 
-      {/* HERO SECTION */}
-
-      <section className="pf-hero"id = "about" >
+      <section className="pf-hero" id="about">
         <div className="pf-hero-content">
-          <div className="pf-hero-intro" id="top top">
+          <div className="pf-hero-intro" id="top">
             <span className="pf-hero-eyebrow">
               SOFTWARE ENGINEER · BACKEND SYSTEMS
             </span>
@@ -190,20 +153,10 @@ function Home() {
               software.
             </p>
           </div>
-
-          <div className="pf-hero-bottom">
-            <span className="pf-availability">
-              <span className="pf-availability-dot" />
-              OPEN TO OPPORTUNITIES
-            </span>
-          </div>
         </div>
 
-        <div className="pf-hero-portrait">
-        </div>
+        <div className="pf-hero-portrait" />
       </section>
-
-      {/* PROFESSIONAL EXPERIENCE */}
 
       <section id="experience" className="pf-section">
         <div className="pf-section-heading">
@@ -234,8 +187,6 @@ function Home() {
         </div>
       </section>
 
-      {/* PERSONAL PROJECTS */}
-
       <section id="projects" className="pf-section">
         <div className="pf-section-heading">
           <span className="pf-section-label">02 / PERSONAL WORK</span>
@@ -246,7 +197,6 @@ function Home() {
           <Row item={item} key={item.title} />
         ))}
       </section>
-
     </main>
   );
 }

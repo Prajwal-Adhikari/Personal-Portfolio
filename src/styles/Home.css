@@ -550,3 +550,65 @@
     transition: none !important;
   }
 }
+
+
+
+/* =========================================
+   INTERACTIVE MATRIX BACKGROUND
+========================================= */
+
+.pf {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Canvas covers the entire viewport */
+
+.pf-matrix-background {
+  position: fixed;
+  inset: 0;
+
+  width: 100vw;
+  height: 100vh;
+
+  z-index: 0;
+
+  display: block;
+  pointer-events: none;
+
+  background: transparent;
+}
+
+/* Keep all portfolio content above the canvas */
+
+.pf > :not(.pf-matrix-background) {
+  position: relative;
+  z-index: 1;
+}
+
+/* Let the matrix remain visible through the page */
+
+.pf {
+  background: #000;
+}
+
+.pf-section,
+.pf-hero {
+  background: transparent;
+}
+
+/* Preserve readability */
+
+.pf-row-content,
+.pf-job,
+.pf-hero-content {
+  position: relative;
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-matrix-background {
+    animation: none;
+  }
+}
