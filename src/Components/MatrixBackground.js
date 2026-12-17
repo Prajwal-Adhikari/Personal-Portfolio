@@ -99,6 +99,17 @@ export default function MatrixBackground() {
             item.opacity * (0.65 + ambient * 0.35) +
             influence * 0.85;
 
+            // Magnification effect
+const scale = 1 + influence * 1.2;
+
+// Slight displacement away from cursor
+const push = influence * 5;
+
+const angle = Math.atan2(dy, dx);
+
+const drawX = x + Math.cos(angle) * push;
+const drawY = y + Math.sin(angle) * push;
+
           if (Math.random() < 0.0008) {
             item.char = CHARS[
               Math.floor(Math.random() * CHARS.length)
@@ -117,8 +128,14 @@ export default function MatrixBackground() {
             ctx.shadowBlur = 0;
             ctx.fillStyle = `rgba(75, 170, 100, ${alpha})`;
           }
+ctx.save();
 
-          ctx.fillText(item.char, x, y);
+ctx.translate(drawX, drawY);
+ctx.scale(scale, scale);
+
+ctx.fillText(item.char, 0, 0);
+
+ctx.restore();
         }
       }
 

@@ -23,9 +23,13 @@ const Icon = ({ d }) => (
 
 const ARROW = "M7 17L17 7 M9 7h8v8";
 
+// =========================================
+// PROFESSIONAL EXPERIENCE
+// =========================================
+
 const work = [
   {
-    title: "Multichain Indexer",
+    title: "🔗 Multichain Indexer",
     copy: "Implemented the Solana indexer and integrated Solana RPC retrieval into Twine's shared multichain indexing architecture. Built configurable batch syncing, historical backfill, checkpoint-based recovery, and retry handling.",
     stack: ["Rust", "Tokio", "PostgreSQL", "Docker"],
     kind: "indexer",
@@ -33,7 +37,7 @@ const work = [
     href: "https://github.com/twinexyz/custom-twine-indexer",
   },
   {
-    title: "CEX Onboarding Bridge",
+    title: "🔐 CEX Onboarding Bridge",
     copy: "Built an AWS Nitro Enclave address-generation and signing service, a vsock client, and xpub-based Ethereum and Twine L2 deposit address derivation.",
     stack: ["Rust", "AWS", "Nitro Enclaves", "HD Wallets"],
     kind: "bridge",
@@ -41,7 +45,7 @@ const work = [
     href: "https://github.com/twinexyz/cex-bridge",
   },
   {
-    title: "Multichain Faucet",
+    title: "🚰 Multichain Faucet",
     copy: "Built a faucet for distributing native, ERC-20, and SPL test tokens across Ethereum Sepolia, Solana, and Twine.",
     stack: ["Rust", "TypeScript", "Solidity", "Solana"],
     kind: "faucet",
@@ -49,7 +53,7 @@ const work = [
     href: "https://github.com/twinexyz/faucet",
   },
   {
-    title: "Twine TypeScript SDK",
+    title: "📦 Twine TypeScript SDK",
     copy: "Implemented Base L1 and Solana support, depositAndCall, and latest-settled-batch retrieval. Also contributed to deposit and withdrawal flows.",
     stack: ["TypeScript", "Solana"],
     kind: "sdk",
@@ -58,9 +62,13 @@ const work = [
   },
 ];
 
+// =========================================
+// PERSONAL PROJECTS
+// =========================================
+
 const projects = [
   {
-    title: "Fyralis",
+    title: "🧠 Fyralis",
     copy: "A company intelligence platform that turns enterprise data into traceable organizational context through data ingestion, normalization, entity resolution, and event-driven workflows.",
     stack: ["Python", "PostgreSQL", "Kafka", "AWS"],
     kind: "fyralis",
@@ -68,6 +76,10 @@ const projects = [
     href: "https://github.com/Fyralisinc/fyralisv1",
   },
 ];
+
+// =========================================
+// TECHNOLOGY ICONS
+// =========================================
 
 const TECH_ICONS = {
   Rust: SiRust,
@@ -78,6 +90,10 @@ const TECH_ICONS = {
   AWS: FaAws,
   Solana: SiSolana,
 };
+
+// =========================================
+// TECHNOLOGY TAGS
+// =========================================
 
 const Tags = ({ items }) => (
   <ul className="pf-tags">
@@ -94,14 +110,25 @@ const Tags = ({ items }) => (
   </ul>
 );
 
+// =========================================
+// PROJECT / EXPERIENCE ROW
+// =========================================
+
 const Row = ({ item }) => (
   <article className="pf-row">
-    <div className="pf-visual project-study__cover is-visible" aria-hidden="true">
+    <div
+      className="pf-visual project-study__cover is-visible"
+      aria-hidden="true"
+    >
       <div className={`project-visual project-visual--${item.kind}`}>
         <div className="visual-rail" />
 
         {item.steps.map((step, i) => (
-          <span className="visual-node" key={step} style={{ "--i": i }}>
+          <span
+            className="visual-node"
+            key={step}
+            style={{ "--i": i }}
+          >
             <i />
             {step}
           </span>
@@ -111,7 +138,9 @@ const Row = ({ item }) => (
 
     <div className="pf-row-content">
       <h3>{item.title}</h3>
+
       <Tags items={item.stack} />
+
       <p>{item.copy}</p>
 
       {item.href && (
@@ -129,16 +158,22 @@ const Row = ({ item }) => (
   </article>
 );
 
+// =========================================
+// HOME PAGE
+// =========================================
+
 function Home() {
   return (
     <main id="main" className="pf">
       <MatrixBackground />
 
+      {/* HERO SECTION */}
+
       <section className="pf-hero" id="about">
         <div className="pf-hero-content">
           <div className="pf-hero-intro" id="top">
             <span className="pf-hero-eyebrow">
-              SOFTWARE ENGINEER · BACKEND SYSTEMS
+              ⚡ SOFTWARE ENGINEER · BACKEND SYSTEMS
             </span>
 
             <AnimatedHeading text="Prajwal" />
@@ -148,24 +183,36 @@ function Home() {
             </p>
 
             <p className="pf-hero-description">
-              I enjoy building backend systems, exploring distributed
+              🛠️ I enjoy building backend systems, exploring distributed
               architectures, and turning complex ideas into working
               software.
             </p>
+
+            <div className="pf-hero-bottom">
+              <span className="pf-availability">
+                <span className="pf-availability-dot" />
+                OPEN TO OPPORTUNITIES
+              </span>
+            </div>
           </div>
         </div>
 
         <div className="pf-hero-portrait" />
       </section>
 
+      {/* PROFESSIONAL EXPERIENCE */}
+
       <section id="experience" className="pf-section">
         <div className="pf-section-heading">
-          <span className="pf-section-label">01 / EXPERIENCE</span>
+          <span className="pf-section-label">
+            ⚙️ 01 / EXPERIENCE
+          </span>
+
           <h2>Professional experience</h2>
         </div>
 
         <div className="pf-job">
-          <h3>Cedro Labs Corporation</h3>
+          <h3>🏢 Cedro Labs Corporation</h3>
 
           <p className="pf-job-meta">
             Junior Backend Engineer · Part-time · Mar 2022 – Nov 2025
@@ -187,9 +234,14 @@ function Home() {
         </div>
       </section>
 
+      {/* PERSONAL PROJECTS */}
+
       <section id="projects" className="pf-section">
         <div className="pf-section-heading">
-          <span className="pf-section-label">02 / PERSONAL WORK</span>
+          <span className="pf-section-label">
+            🚀 02 / PERSONAL WORK
+          </span>
+
           <h2>Projects</h2>
         </div>
 
@@ -197,6 +249,13 @@ function Home() {
           <Row item={item} key={item.title} />
         ))}
       </section>
+
+      {/* FOOTER */}
+
+      <footer className="pf-footer">
+        <p>⚡ Built with curiosity, code, and persistence.</p>
+        <span>© Prajwal Adhikari</span>
+      </footer>
     </main>
   );
 }

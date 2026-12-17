@@ -612,3 +612,49 @@
     animation: none;
   }
 }
+
+
+
+/* =========================================
+   EMOJI ENHANCEMENTS
+========================================= */
+
+.pf h3 {
+  text-wrap: pretty;
+}
+
+.pf-section-label {
+  word-spacing: 4px;
+}
+
+.pf-footer {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 35px 40px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  border-top: 1px solid #303030;
+
+  color: #888;
+  font-size: 12px;
+}
+
+.pf-footer p {
+  margin: 0;
+}
+
+.pf-footer span {
+  color: #666;
+}
+
+@media (max-width: 600px) {
+  .pf-footer {
+    padding: 30px 24px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
